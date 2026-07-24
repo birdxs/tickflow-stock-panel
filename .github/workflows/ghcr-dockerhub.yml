@@ -1,4 +1,4 @@
-name: Build and Push Docker Image
+name: Build and Push Docker Image fix
 
 on:
   workflow_dispatch:
@@ -53,6 +53,7 @@ jobs:
             ${{ env.DOCKERHUB_IMAGE }}
           tags: |
             type=raw,value=${{ github.event.inputs.image_tag }}
+            type=raw,value=latest
 
       - name: Build and push Docker image
         uses: docker/build-push-action@v6
